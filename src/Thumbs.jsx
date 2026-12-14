@@ -1,0 +1,4 @@
+import {useState,Suspense} from 'react';import {Canvas,useThree} from '@react-three/fiber';import {Model} from './Scene3D';import {item,CAT} from './store'
+function Aim({i}){const {camera}=useThree(),r=Math.max(i.w,i.h,i.d*.6);camera.position.set(r*.8,i.h*.5+r*.55,r*1.35);camera.lookAt(0,i.h*.45,0);return null}
+export default function Thumbs(){const [k,setK]=useState('sofa');window.__thumb=setK;window.__keys=Object.keys(CAT);const i=item(k)
+ return <div style={{width:240,height:180}}><Canvas key={k} gl={{preserveDrawingBuffer:true}} camera={{fov:40,far:500}}><color attach="background" args={['#f4efe3']}/><hemisphereLight intensity={1.6} groundColor="#776655"/><directionalLight position={[20,30,25]} intensity={1.6}/><Aim i={i}/><Suspense fallback={null}><Model i={i}/></Suspense></Canvas></div>}

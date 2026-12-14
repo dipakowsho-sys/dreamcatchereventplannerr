@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+.tool{@apply rounded-lg border border-stone-200 bg-white px-3 py-1 text-sm text-stone-800 hover:border-wine}
+.tool.on{@apply bg-wine text-white}
+.card{@apply rounded-lg border border-stone-200 p-2 hover:border-wine}
+.inp{@apply w-full rounded-lg border border-stone-300 bg-white px-2 py-1 text-sm}
+@media print{.noprint{display:none!important}}
