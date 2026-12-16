@@ -16,3 +16,11 @@ export const CLIENT=L.split(',').map(x=>x.split('|'))
 CLIENT.forEach(([k,n])=>CAT[k][0]=n)
 // numbers exactly as in the client's message (28 AI and 29 billing are features, both gates are 37)
 export const NUM=k=>{const i=CLIENT.findIndex(c=>c[0]===k);return i<27?i+1:i<35?i+3:i===35?37:i+2}
+// new inventory from the client's reference photos
+const NEW=[['trussbox','Truss box (square) with dancing lights','trussbox',10,10,14,'#c8c8d0',9000,0,'Lighting'],['trussround','Truss box round (gol) with dancing lights','trussround',10,10,14,'#c8c8d0',9500,0,'Lighting'],['trussroof','Truss stage roof structure','trussroof',30,16,16,'#b8b8c0',30000,0,'Stage'],
+['archstage','Arch panel backdrop','archwall',24,2,12,'#d9c3a0',22000,0,'Backdrop'],['console1','Classic console table (pink)','console',3,2,2.6,'#f4a6c0',2450,0,'Tables'],['console2','Arch console table (white)','console',4,2.5,2.6,'#ffffff',3250,0,'Tables'],
+['carn1','Carnival arch gate (purple)','carnarch',14,8,12,'#b39ddb',36000,0,'Entry'],['carn2','Pastel carnival gate','carnarch2',14,8,12,'#a5c8e8',38000,0,'Entry'],['carn3','Wavy carnival gate (orange)','carnwave',14,8,12,'#f4a340',34000,0,'Entry'],['carn4','Circus stripe gate','carntent',14,6,13,'#e63946',30000,0,'Entry'],
+['gufacloth','Gufa with cloth drapes','gufacloth',12,40,13,'#f6ecd9',55000,0,'Entry'],['gufamandap','Gufa entrance with mandap','gufamandap',12,52,13,'#f6ecd9',70000,0,'Entry'],['pchair','Plastic chair with cover','coverchair',1.8,1.8,3.4,'#ffffff',60,1,'Seating'],
+['bunchr','Flower bunch (round)','bunchr',2,2,2.2,'#e2728f',400,0,'Decor'],['buncht','Flower bunch (tall)','buncht',2,2,4.5,'#ffd54f',600,0,'Decor'],['bunchg','Flower garland (hanging)','bunchg',6,1,4,'#f48fb1',900,0,'Decor'],['bouquet','Flower bouquet','bouquet',1.2,1.2,1.4,'#ffffff',250,0,'Decor'],
+['couplestage','Couple stage with sofa','couplestage',16,10,2.5,'#6b1830',30000,0,'Stage']]
+NEW.forEach(r=>{add(...r);CLIENT.push([r[0],r[1]])})

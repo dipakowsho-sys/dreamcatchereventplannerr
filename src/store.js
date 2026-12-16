@@ -13,6 +13,7 @@ export const useStore=create(persist((set,get)=>({
  page:'Home',fns:['Haldi','Mehndi','Sangeet','Wedding','Reception'].map(fn),cur:3,sel:null,past:[],future:[],uploads:[],guests:[],shots:[],skins:{},themes:[],lines:{},extra:[],projects:[],clip:null,
  info:{client:'',phone:'',date:'',venue:'',guests:''},gst:18,advance:0,transport:0,labour:0,discount:0,
  set,
+ snap:()=>{const {info,fns,guests,lines,extra,transport,labour,discount,gst,advance,themes}=get();return{info,fns,guests,lines,extra,transport,labour,discount,gst,advance,themes}},
  checkpoint:()=>set(s=>({past:[...s.past.slice(-49),s.fns],future:[]})),
  edit:f=>set(s=>{const fns=structuredClone(s.fns);f(fns[s.cur]);return{fns}}),
  change:f=>{get().checkpoint();get().edit(f)},
